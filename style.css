@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap');
+
+:root {
+    --bg-color: #030303;
+    --text-color: #f0f0f0;
+    --accent-neon-blue: #00ffff;
+    --accent-neon-pink: #ff00ea;
+    --accent-neon-purple: #bc00ff;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --font-main: 'Inter', 'Noto Sans JP', sans-serif;
+    --font-heading: 'Sacramento', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    line-height: 1.8;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Noise & Wall Texture */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Noise + Subtle Granite Texture */
+    background: 
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"),
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.02) 0%, transparent 80%);
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* Ambient Glow Blobs */
+.glow-blob {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: -1;
+    animation: blob-float 20s infinite alternate;
+}
+
+.blob-1 {
+    background: var(--accent-neon-blue);
+    top: -100px;
+    right: -100px;
+}
+
+.blob-2 {
+    background: var(--accent-neon-pink);
+    bottom: -100px;
+    left: -100px;
+    animation-delay: -5s;
+}
+
+@keyframes blob-float {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(100px, 50px) scale(1.1); }
+}
+
+/* Base Layout */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+section {
+    padding: 120px 0; /* 余白を広げてプレミアム感を演出 */
+}
+
+/* Neon Effects */
+.neon-text-blue {
+    color: #fff;
+    font-family: var(--font-heading);
+    /* Sharper Neon: Less diffusion, more core intensity */
+    text-shadow:
+        0 0 4px #fff,
+        0 0 8px #fff,
+        0 0 15px var(--accent-neon-blue),
+        0 0 30px var(--accent-neon-blue),
+        0 0 50px var(--accent-neon-blue);
+    
+    /* Handwriting Animation Base Styles */
+    -webkit-mask-image: linear-gradient(110deg, #000 40%, transparent 60%);
+    mask-image: linear-gradient(110deg, #000 40%, transparent 60%);
+    -webkit-mask-size: 300% 100%; /* さらに広げてグロウを包み込む */
+    mask-size: 300% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+}
+
+.neon-text-pink {
+    color: var(--accent-neon-pink);
+    text-shadow: 0 0 5px var(--accent-neon-pink), 0 0 15px var(--accent-neon-pink);
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: 
+        radial-gradient(circle at center, rgba(0, 255, 255, 0.03) 0%, transparent 60%), /* Title Halo */
+        radial-gradient(circle at center, #111 0%, #030303 100%);
+    position: relative;
+}
+
+.hero h1 {
+    font-size: 8.5rem;
+    margin-bottom: -15px;
+    padding: 0 0.4em; /* 左右に余白を作り、ネオンの端が切れないようにする */
+    letter-spacing: 2px;
+    font-weight: 400;
+    /* Combined Animation: Handwriting first, then Flicker */
+    animation: 
+        write 3.5s cubic-bezier(0.45, 0, 0.55, 1) forwards,
+        flicker 4s infinite 3.5s;
+}
+
+.hero p {
+    font-size: 1.4rem;
+    margin-bottom: 30px;
+    opacity: 0.8;
+    font-weight: 300;
+    letter-spacing: 0.2rem;
+}
+
+.date-badge {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 2px solid var(--accent-neon-pink);
+    color: var(--accent-neon-pink);
+    font-weight: bold;
+    font-size: 1.2rem;
+    box-shadow: 0 0 10px rgba(255, 0, 234, 0.3);
+    margin-bottom: 20px;
+}
+
+/* Story Section */
+.story-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.story h2 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.story p {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+/* Info Section */
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.info-item {
+    margin-bottom: 30px;
+}
+
+.info-item h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: var(--accent-neon-blue);
+}
+
+.map-container {
+    width: 100%;
+    height: 300px;
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 40px 0;
+    border-top: 1px solid var(--glass-border);
+    opacity: 0.5;
+    font-size: 0.9rem;
+}
+
+/* Reveal Animation */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes write {
+    to {
+        -webkit-mask-position: 0% 0;
+        mask-position: 0% 0;
+    }
+}
+
+@keyframes flicker {
+    0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+        opacity: 1;
+    }
+    20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+        opacity: 0.4;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 3rem;
+    }
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}

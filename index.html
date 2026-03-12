@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giga-Night-Lp | ショットバー・イベント告知</title>
+    <meta name="description" content="20年ぶりに集結。仙台のショットバーGigaスタッフによる期間限定イベント『Giga-Night』開催決定。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=Sacramento&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glow-blob blob-1"></div>
+    <div class="glow-blob blob-2"></div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <div class="date-badge">2026.06.12 FRI - 13 SAT</div>
+            <h1 class="neon-text-blue">Giga-Night</h1>
+            <p>あの夜が、気仙沼で蘇る。</p>
+            <p class="neon-text-pink">18:00 - 24:00 @PRISM</p>
+        </div>
+    </header>
+
+    <!-- Story Section -->
+    <section id="story" class="story reveal">
+        <div class="container">
+            <div class="story-card">
+                <h2 class="neon-text-purple">The Legend Returns</h2>
+                <p>20年以上前、仙台の夜を彩ったショットバー「Giga（ギガ）」。</p>
+                <p>あの日、カウンター越しに語り合ったスタッフたちが、時を超えて再び集結します。</p>
+                <p>今回は気仙沼の名店「PRISM（プリズム）」さんの場所をお借りして、2夜限りの特別な時間をお届けいたします。</p>
+                <p>昔馴染みの方も、初めての方も。懐かしいお酒の味と共に、極上の「夜」を楽しみましょう。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section id="info" class="info reveal">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-details">
+                    <div class="info-item">
+                        <h3>DATE & TIME</h3>
+                        <p>2026年6月12日（金）<br>2026年6月13日（土）</p>
+                        <p>18:00 — 24:00</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>LOCATION</h3>
+                        <p><strong>PRISM (プリズム)</strong></p>
+                        <p>〒988-0017 宮城県気仙沼市南町2丁目2-15</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>SYSTEM</h3>
+                        <p>詳細は当日スタッフまで、またはお問い合わせください。</p>
+                    </div>
+                </div>
+                <div class="info-map">
+                    <div class="map-container">
+                        <!-- 安全なiframe形式のGoogleマップ埋め込み (キー不要) -->
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3482.3556012648785!2d141.57242!3d38.90380!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f88eba47a064843%3A0x1d7c3f3f0000000!2sPRISM!5e0!3m2!1sja!2sjp!4v1700000000000" 
+                                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Giga-Night Team. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Reveal Animation logic
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
